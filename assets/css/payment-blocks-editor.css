@@ -1,0 +1,150 @@
+/**
+ * Harsya Payment Blocks - Editor Styles
+ *
+ * @package HarsyaPaymentGateway
+ */
+
+/* Block previews */
+.jedpay-block-preview {
+	max-width: 100%;
+	margin: 0 auto;
+}
+
+/* QR Code Block */
+.jedpay-qr-placeholder {
+	margin: 0 auto;
+}
+
+/* Payment Info Block */
+.wp-block-jedpay-pg-payment-info .jedpay-block-preview {
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.wp-block-jedpay-pg-payment-info .jedpay-block-preview h3 {
+	margin: 0 0 16px 0;
+	font-size: 20px;
+	font-weight: 600;
+	color: #333;
+}
+
+.wp-block-jedpay-pg-payment-info .jedpay-block-preview p {
+	margin: 8px 0;
+	font-size: 14px;
+	color: #666;
+	line-height: 1.6;
+}
+
+.wp-block-jedpay-pg-payment-info .jedpay-block-preview p strong {
+	color: #333;
+	font-weight: 600;
+}
+
+/* Timer Block */
+.wp-block-jedpay-pg-payment-timer .jedpay-payment-timer-preview {
+	display: block;
+	width: 100%;
+}
+
+/* Status Block */
+.wp-block-jedpay-pg-payment-status .jedpay-block-preview {
+	min-width: 200px;
+}
+
+.wp-block-jedpay-pg-payment-status .jedpay-payment-status-preview {
+	box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+	transition: all 0.2s ease;
+}
+
+.wp-block-jedpay-pg-payment-status .jedpay-payment-status-preview:hover {
+	box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+	transform: translateY(-1px);
+}
+
+/* Instructions Block */
+.wp-block-jedpay-pg-payment-instructions .jedpay-block-preview ol {
+	margin: 0;
+	padding-left: 24px;
+	text-align: left;
+}
+
+.wp-block-jedpay-pg-payment-instructions .jedpay-block-preview li {
+	padding: 8px 0;
+	color: #666;
+}
+
+/* Complete Payment Page Block */
+.wp-block-jedpay-pg-payment-page {
+	margin: 20px 0;
+}
+
+.wp-block-jedpay-pg-payment-page .jedpay-block-preview {
+	min-height: 200px;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+}
+
+/* VA Number Block */
+.wp-block-jedpay-pg-va-number .jedpay-block-preview {
+	max-width: 500px;
+	margin: 0 auto;
+}
+
+/* Block inserter icon */
+.block-editor-block-icon svg {
+	fill: #667eea;
+}
+
+/* Block toolbar */
+.wp-block[data-type^="jedpay-pg/"] {
+	border: 2px solid transparent;
+	transition: border-color 0.2s ease;
+}
+
+.wp-block[data-type^="jedpay-pg/"]:hover {
+	border-color: #667eea;
+}
+
+.wp-block[data-type^="jedpay-pg/"].is-selected {
+	border-color: #667eea;
+	box-shadow: 0 0 0 1px #667eea;
+}
+
+/* Inspector controls styling */
+.components-panel__body-title button {
+	font-weight: 600;
+}
+
+/* Block category label */
+.block-editor-inserter__block-list .block-editor-block-types-list__list-item[data-type^="jedpay-pg/"] {
+	position: relative;
+}
+
+.block-editor-inserter__block-list .block-editor-block-types-list__list-item[data-type^="jedpay-pg/"]::before {
+	content: "";
+	position: absolute;
+	left: 0;
+	top: 0;
+	bottom: 0;
+	width: 3px;
+	background: #667eea;
+}
+
+/* Preview responsiveness */
+@media (max-width: 600px) {
+	.jedpay-qr-placeholder {
+		max-width: 200px !important;
+		max-height: 200px !important;
+	}
+
+	.wp-block-jedpay-pg-payment-timer .jedpay-block-preview {
+		min-width: 100%;
+	}
+
+	.wp-block-jedpay-pg-payment-info .jedpay-block-preview p {
+		flex-direction: column;
+		gap: 4px;
+	}
+}
+

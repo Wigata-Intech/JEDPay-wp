@@ -1,0 +1,259 @@
+/**
+ * Harsya Payment Gateway - Admin Styles
+ */
+
+/* Payment Methods Section */
+.jedpay-pg-payment-methods {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+	gap: 12px;
+	margin-top: 8px;
+}
+
+.jedpay-pg-payment-methods .method-item {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	padding: 12px 16px;
+	border: 1px solid #dcdcde;
+	border-radius: 4px;
+	background: #fff;
+	transition: all 0.2s ease;
+}
+
+.jedpay-pg-payment-methods .method-item.method-enabled {
+	border-color: #00a32a;
+	background: #f0f6fc;
+}
+
+.jedpay-pg-payment-methods .method-item.method-disabled {
+	opacity: 0.6;
+}
+
+.jedpay-pg-payment-methods .method-icon {
+	font-size: 20px;
+	line-height: 1;
+	min-width: 24px;
+	text-align: center;
+}
+
+.jedpay-pg-payment-methods .method-item.method-enabled .method-icon {
+	color: #00a32a;
+}
+
+.jedpay-pg-payment-methods .method-item.method-disabled .method-icon {
+	color: #999;
+}
+
+.jedpay-pg-payment-methods .method-status {
+	margin-left: auto;
+	font-size: 12px;
+	padding: 3px 8px;
+	border-radius: 3px;
+	font-weight: 500;
+}
+
+.jedpay-pg-payment-methods .method-status.enabled {
+	background: #00a32a;
+	color: #fff;
+}
+
+.jedpay-pg-payment-methods .method-status.coming-soon {
+	background: #dba617;
+	color: #fff;
+}
+
+/* Health Check Section */
+#jedpay-health-check-container {
+	max-width: 100%;
+}
+
+.jedpay-health-status {
+	display: flex;
+	align-items: center;
+	gap: 16px;
+	margin-bottom: 16px;
+}
+
+.health-badge {
+	display: inline-flex;
+	align-items: center;
+	padding: 8px 16px;
+	border-radius: 4px;
+	font-weight: 600;
+	font-size: 14px;
+	text-transform: uppercase;
+	letter-spacing: 0.5px;
+}
+
+.health-badge.health-healthy {
+	background: #00a32a;
+	color: #fff;
+}
+
+.health-badge.health-degraded {
+	background: #dba617;
+	color: #fff;
+}
+
+.health-badge.health-down {
+	background: #d63638;
+	color: #fff;
+}
+
+.health-badge.health-unknown {
+	background: #8c8f94;
+	color: #fff;
+}
+
+.health-actions {
+	display: flex;
+	gap: 8px;
+	flex-wrap: wrap;
+}
+
+.health-actions .button {
+	white-space: nowrap;
+}
+
+.jedpay-health-table {
+	margin-top: 16px;
+}
+
+.jedpay-health-table table {
+	max-width: 600px;
+}
+
+.jedpay-health-table th {
+	font-weight: 600;
+	text-align: left;
+}
+
+.jedpay-health-table td {
+	padding: 10px;
+}
+
+.service-status {
+	font-size: 18px;
+	font-weight: bold;
+}
+
+.service-status.available {
+	color: #00a32a;
+}
+
+.service-status.unavailable {
+	color: #d63638;
+}
+
+#jedpay-health-loading {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	padding: 12px;
+	background: #f0f0f1;
+	border-radius: 4px;
+	margin-top: 16px;
+}
+
+#jedpay-health-loading .spinner {
+	float: none;
+	margin: 0;
+}
+
+/* Admin notices */
+.jedpay-pg-notice {
+	position: relative;
+	padding: 12px 16px;
+	margin: 16px 0;
+	border-left: 4px solid;
+	background: #fff;
+	box-shadow: 0 1px 1px rgba(0,0,0,.04);
+}
+
+.jedpay-pg-notice.notice-success {
+	border-left-color: #00a32a;
+}
+
+.jedpay-pg-notice.notice-error {
+	border-left-color: #d63638;
+}
+
+.jedpay-pg-notice.notice-warning {
+	border-left-color: #dba617;
+}
+
+.jedpay-pg-notice.notice-info {
+	border-left-color: #2271b1;
+}
+
+/* Responsive adjustments */
+@media screen and (max-width: 782px) {
+	.jedpay-pg-payment-methods {
+		grid-template-columns: 1fr;
+	}
+
+	.jedpay-health-status {
+		flex-direction: column;
+		align-items: flex-start;
+	}
+
+	.health-actions {
+		width: 100%;
+	}
+
+	.health-actions .button {
+		flex: 1;
+	}
+}
+
+/* Loading state */
+.jedpay-pg-loading {
+	opacity: 0.6;
+	pointer-events: none;
+}
+
+/* Animation for status changes */
+.health-badge {
+	animation: fadeIn 0.3s ease-in;
+}
+
+@keyframes fadeIn {
+	from {
+		opacity: 0;
+		transform: translateY(-4px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+/* Table styling improvements */
+.jedpay-health-table table.widefat {
+	border: 1px solid #dcdcde;
+}
+
+.jedpay-health-table table.widefat thead th {
+	background: #f6f7f7;
+	border-bottom: 1px solid #dcdcde;
+}
+
+.jedpay-health-table table.widefat tbody tr {
+	border-bottom: 1px solid #f0f0f1;
+}
+
+.jedpay-health-table table.widefat tbody tr:last-child {
+	border-bottom: none;
+}
+
+.jedpay-health-table table.widefat tbody tr:hover {
+	background: #f6f7f7;
+}
+
+/* Accessibility improvements */
+.health-badge:focus,
+.health-actions .button:focus {
+	outline: 2px solid #2271b1;
+	outline-offset: 2px;
+}

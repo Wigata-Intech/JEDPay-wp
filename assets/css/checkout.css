@@ -1,0 +1,304 @@
+/**
+ * Harsya Payment Gateway - Checkout Styles
+ *
+ * Styles for the WooCommerce checkout page payment methods section.
+ */
+
+/* Payment method accordion styling */
+.woocommerce-checkout .wc_payment_methods.payment_methods.methods {
+	list-style: none;
+	margin: 0;
+	padding: 0 !important;
+}
+
+.woocommerce-checkout .wc_payment_method {
+	border: 2px solid #e5e7eb;
+	border-radius: 8px;
+	margin-bottom: 12px;
+	background: #fff;
+	transition: all 0.2s ease;
+	overflow: hidden;
+}
+
+.woocommerce-checkout .wc_payment_method:hover {
+	border-color: #667eea;
+}
+
+.woocommerce-checkout .wc_payment_method.active,
+.woocommerce-checkout .wc_payment_method input[type="radio"]:checked ~ label {
+	border-color: #667eea;
+	background: #f8f9ff;
+}
+
+/* Payment method label (accordion header) */
+.woocommerce-checkout .wc_payment_method > label {
+	display: flex;
+	align-items: center;
+	padding: 16px 20px;
+	cursor: pointer;
+	font-weight: 500;
+	font-size: 15px;
+	color: #1f2937;
+	margin: 0;
+	position: relative;
+}
+
+.woocommerce-checkout .wc_payment_method > label:hover {
+	background: #f9fafb;
+}
+
+/* Hide default radio button */
+.woocommerce-checkout .wc_payment_method input[type="radio"] {
+	position: absolute;
+	opacity: 0;
+	pointer-events: none;
+}
+
+/* Custom radio button */
+.woocommerce-checkout .wc_payment_method > label::before {
+	content: '';
+	display: inline-block;
+	width: 20px;
+	height: 20px;
+	border: 2px solid #d1d5db;
+	border-radius: 50%;
+	margin-right: 12px;
+	flex-shrink: 0;
+	transition: all 0.2s ease;
+	background: #fff;
+}
+
+.woocommerce-checkout .wc_payment_method input[type="radio"]:checked + label::before {
+	border-color: #667eea;
+	border-width: 6px;
+	background: #fff;
+}
+
+/* Payment method icon container */
+.woocommerce-checkout .payment-method-icon {
+	margin-left: auto;
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding-left: 12px;
+}
+
+.woocommerce-checkout .payment-method-icon img,
+.woocommerce-checkout .payment-method-icon svg {
+	height: 28px;
+	width: auto;
+	max-width: 80px;
+	object-fit: contain;
+}
+
+/* Payment method content (accordion body) */
+.woocommerce-checkout .payment_box {
+	padding: 20px;
+	background: #f9fafb;
+	border-top: 1px solid #e5e7eb;
+	margin: 0 !important;
+}
+
+.woocommerce-checkout .payment_box p {
+	margin: 0 0 12px;
+	color: #6b7280;
+	font-size: 14px;
+	line-height: 1.6;
+}
+
+.woocommerce-checkout .payment_box p:last-child {
+	margin-bottom: 0;
+}
+
+/* JEDPay-specific payment selection */
+.jedpay-payment-method-selection {
+	margin: 0;
+}
+
+.jedpay-payment-method-selection .form-row {
+	margin-bottom: 16px;
+}
+
+.jedpay-payment-method-selection label {
+	font-weight: 500;
+	font-size: 14px;
+	color: #374151;
+	margin-bottom: 8px;
+}
+
+.jedpay-payment-method-selection .required {
+	color: #ef4444;
+	font-weight: 600;
+}
+
+.jedpay-payment-method-selection select {
+	width: 100%;
+	padding: 10px 14px;
+	border: 1px solid #d1d5db;
+	border-radius: 6px;
+	font-size: 14px;
+	color: #1f2937;
+	background-color: #fff;
+	transition: all 0.2s ease;
+}
+
+.jedpay-payment-method-selection select:focus {
+	outline: none;
+	border-color: #667eea;
+	box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+/* JEDPay payment options (QRIS / VA) */
+.jedpay-payment-options {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+
+.jedpay-payment-option {
+	position: relative;
+}
+
+.jedpay-payment-option input[type="radio"] {
+	position: absolute;
+	opacity: 0;
+	pointer-events: none;
+}
+
+.jedpay-payment-option-label {
+	display: flex !important;
+	align-items: center;
+	gap: 12px;
+	padding: 14px 16px;
+	border: 2px solid #e5e7eb;
+	border-radius: 8px;
+	background: #fff;
+	cursor: pointer;
+	transition: all 0.2s ease;
+}
+
+.jedpay-radio-indicator {
+	width: 20px;
+	height: 20px;
+	display: block;
+	border: 2px solid #d1d5db;
+	border-radius: 50%;
+	flex-shrink: 0;
+	transition: all 0.2s ease;
+	background: #fff;
+}
+
+.jedpay-payment-option input[type="radio"]:checked + .jedpay-payment-option-label {
+	border-color: #667eea;
+	background: #f8f9ff;
+}
+
+.jedpay-payment-option input[type="radio"]:checked + .jedpay-payment-option-label .jedpay-radio-indicator {
+	border-color: #667eea;
+	border-width: 6px;
+}
+
+.jedpay-payment-option-label:hover {
+	border-color: #667eea;
+}
+
+.jedpay-payment-option-icon {
+	display: flex;
+	align-items: center;
+	flex-shrink: 0;
+}
+
+.jedpay-payment-option-icon img,
+.jedpay-payment-option-icon svg {
+	width: 40px;
+	height: 40px;
+	object-fit: contain;
+	display: block;
+}
+
+.jedpay-payment-option-text {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	flex: 1;
+}
+
+.jedpay-payment-option-text strong {
+	font-size: 15px;
+	font-weight: 600;
+	color: #1f2937;
+}
+
+.jedpay-payment-option-text small {
+	font-size: 13px;
+	color: #6b7280;
+}
+
+/* VA Bank selection styling */
+#jedpay-va-bank-selection {
+	margin-top: 12px;
+	padding-top: 12px;
+	border-top: 1px solid #e5e7eb;
+}
+
+/* Place order button styling */
+.woocommerce-checkout #place_order {
+	background: #1f2937;
+	color: #fff;
+	border: none;
+	padding: 16px 32px;
+	font-size: 15px;
+	font-weight: 600;
+	border-radius: 8px;
+	cursor: pointer;
+	width: 100%;
+	transition: all 0.2s ease;
+}
+
+.woocommerce-checkout #place_order:hover {
+	background: #111827;
+	transform: translateY(-1px);
+	box-shadow: 0 4px 12px rgba(31, 41, 55, 0.3);
+}
+
+.woocommerce-checkout #place_order:active {
+	transform: translateY(0);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+	.woocommerce-checkout .wc_payment_method > label {
+		font-size: 14px;
+		padding: 14px 16px;
+	}
+
+	.woocommerce-checkout .payment-method-icon img,
+	.woocommerce-checkout .payment-method-icon svg {
+		height: 24px;
+		max-width: 60px;
+	}
+
+	.woocommerce-checkout .payment_box {
+		padding: 16px;
+	}
+}
+
+/* Order-pay page centering */
+.woocommerce-order-pay .woocommerce {
+	max-width: 960px;
+	width: 100%;
+	margin-left: auto;
+	margin-right: auto;
+	display: block;
+}
+
+.woocommerce-order-pay form#order_review,
+.woocommerce-order-pay .woocommerce-checkout-review-order-table,
+.woocommerce-order-pay .wc_payment_methods.payment_methods.methods,
+.woocommerce-order-pay #payment {
+	width: 100%;
+}
+
+.woocommerce-page table.shop_table {
+    width: 100% !important;
+}
